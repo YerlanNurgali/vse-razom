@@ -12,6 +12,7 @@ const TYPES = {
   keg:    {name: 'Фитиль',   hp: 60,  burst: true, arms: ['bounce'], note: 'Взрывается, когда ломается'},
   press:  {name: 'Пресс',    hp: 170, r: 28, mass: 5, jump: .7, shots: 2, arms: ['cluster', 'bounce'], sup: {id: 'fan', name: 'Штамповка', note: 'пять ракет веером'}, note: 'Босс. Стреляет двумя ракетами сразу'},
   king:   {name: 'Главный Пресс', hp: 200, r: 32, mass: 8, jump: .6, shots: 2, arms: ['cluster', 'homing', 'drill'], sup: {id: 'fan', name: 'Штамповка', note: 'пять ракет веером'}, note: 'Последний босс. Две ракеты за залп'},
+  target: {name: '',         hp: 1,   r: 20, idle: true, note: 'Мишень для «Выстрела дня»'},
   barrel: {name: '',         hp: 1,   r: 13, burst: true, idle: true, note: 'Бочка. Взрывается от любого попадания'},
 };
 
@@ -39,3 +40,20 @@ const LEVELS = [
 
 // С какого уровня появляется оружие (0 = сразу)
 const UNLOCK = {rocket: 0, jump: 0, cluster: 1, drill: 2, bounce: 3, homing: 5};
+
+// Шапки. how - за что открывается, draw - рисунок; точка (0,0) - макушка робота, робот смотрит вправо.
+const HATS = (() => {
+  const poly = (c, col, ...p) => { c.fillStyle = col; c.beginPath(); p.forEach(q => c.lineTo(...q)); c.fill(); };
+  const box = (c, col, x, y, w, h, r) => { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+  const dot = (c, col, x, y, r) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+  return {
+    none:  {name: 'Без шапки', how: ''},
+    santa: {name: 'Новогодняя', how: 'Подарок с 15 декабря по 14 января', draw(c) { c.fillStyle = '#e8324a'; c.beginPath(); c.moveTo(-12, 0); c.quadraticCurveTo(-6, -20, -19, -13); c.quadraticCurveTo(-4, -30, 12, 0); c.fill(); box(c, '#fff', -14, -4, 28, 7, 3.5); dot(c, '#fff', -19, -12, 4.5); }},
+    cap:   {name: 'Кепка', how: 'Победи в быстром бою', draw(c) { c.fillStyle = '#2873d8'; c.beginPath(); c.arc(-1, 1, 12, Math.PI, 0); c.fill(); box(c, '#1b4f9c', 4, -2, 18, 4, 2); dot(c, '#fff', -1, -11, 2); }},
+    prop:  {name: 'Пропеллер', how: 'Сыграй «Выстрел дня»', draw(c, t) { c.fillStyle = '#ffd34d'; c.beginPath(); c.arc(0, 1, 11, Math.PI, 0); c.fill(); poly(c, '#e8324a', [-4, 1], [-3, -10], [3, -10], [4, 1]); box(c, '#2b2438', -1, -16, 2, 7, 1); const w = 13 * Math.cos(t * 14); c.fillStyle = '#1b9a86'; c.beginPath(); c.ellipse(0, -16, Math.abs(w) + 2, 2.4, 0, 0, 7); c.fill(); }},
+    top:   {name: 'Цилиндр', how: 'Набери 250 в «Выстреле дня»', draw(c) { box(c, '#2b2438', -9, -19, 18, 20, 2); box(c, '#e8324a', -9, -6, 18, 4, 0); box(c, '#2b2438', -15, -2, 30, 4, 2); }},
+    horns: {name: 'Рога', how: '«Выстрел дня» три дня подряд', draw(c) { for (const k of [-1, 1]) { c.fillStyle = '#fff1cf'; c.beginPath(); c.moveTo(k * 8, 0); c.quadraticCurveTo(k * 20, -3, k * 18, -17); c.quadraticCurveTo(k * 12, -9, k * 6, -8); c.fill(); } c.fillStyle = '#8c96a0'; c.beginPath(); c.arc(0, 1, 11, Math.PI, 0); c.fill(); box(c, '#5d2947', -12, -2, 24, 4, 1); }},
+    party: {name: 'Колпак', how: 'Сыграй с другом', draw(c) { poly(c, '#8a3fc4', [-10, 1], [0, -22], [10, 1]); poly(c, '#ffd34d', [-7, -5], [-4, -12], [6, -8], [8, -3]); dot(c, '#ff5a8a', 0, -22, 4); }},
+    crown: {name: 'Корона', how: 'Пройди весь поход', draw(c) { poly(c, '#ffd34d', [-12, 1], [-14, -13], [-6, -6], [0, -16], [6, -6], [14, -13], [12, 1]); for (const x of [-7, 0, 7]) dot(c, '#e8324a', x, -2, 1.8); }},
+  };
+})();
