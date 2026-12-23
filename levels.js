@@ -1,17 +1,17 @@
 // Роботы, миры и уровни похода. Всё, что хочется крутить чаще всего, лежит здесь.
 
 // hp - прочность, r - размер, mass - насколько трудно сдвинуть, jump - сила рывка, leap - урон при таране,
-// miss - насколько ошибается бот (1 = обычно), arms - любимое оружие бота, open - после какого уровня можно играть за него.
+// miss - насколько ошибается бот (1 = обычно), arms - любимое оружие бота, cheap - скидка на энергию, sup - суперприём, open - после какого уровня можно играть за него.
 const TYPES = {
-  bolt:   {name: 'Болтик',   hp: 100, note: 'Без слабых мест', open: 0},
-  hopper: {name: 'Кузнечик', hp: 80,  jump: 1.25, leap: 40, arms: ['bounce'], hops: .45, note: 'Прыгает далеко и больно таранит', open: 3},
-  tank:   {name: 'Броневик', hp: 150, r: 20, mass: 2.2, jump: .75, arms: ['cluster'], note: 'Прочный, взрывы его почти не сдвигают', open: 5},
-  sniper: {name: 'Снайпер',  hp: 75,  miss: .45, sight: 26, note: 'Почти не промахивается, но хрупкий', open: 7},
-  mole:   {name: 'Крот',     hp: 90,  arms: ['drill'], ammo: {drill: 6}, note: 'Стреляет бурами сквозь землю', open: 9},
+  bolt:   {name: 'Болтик',   hp: 100, sup: {id: 'fan', name: 'Звездопад', note: 'пять ракет веером'}, note: 'Без слабых мест', open: 0},
+  hopper: {name: 'Кузнечик', hp: 80,  jump: 1.25, leap: 40, arms: ['bounce'], hops: .45, sup: {id: 'quake', name: 'Землетряс', note: 'прыжок со взрывом при посадке'}, note: 'Прыгает далеко и больно таранит', open: 3},
+  tank:   {name: 'Броневик', hp: 150, r: 20, mass: 2.2, jump: .75, arms: ['cluster'], sup: {id: 'fort', name: 'Крепость', note: 'броня на раунд и тяжёлый снаряд'}, note: 'Прочный, взрывы его почти не сдвигают', open: 5},
+  sniper: {name: 'Снайпер',  hp: 75,  miss: .45, sight: 26, sup: {id: 'beam', name: 'Луч', note: 'бьёт по прямой сквозь землю'}, note: 'Почти не промахивается, но хрупкий', open: 7},
+  mole:   {name: 'Крот',     hp: 90,  arms: ['drill'], cheap: {drill: 2}, sup: {id: 'bore', name: 'Землекоп', note: 'огромный бур'}, note: 'Стреляет бурами сквозь землю', open: 9},
   shield: {name: 'Щитовик',  hp: 90,  shield: true, arms: ['cluster'], note: 'Первое попадание в раунде гасит щитом'},
   keg:    {name: 'Фитиль',   hp: 60,  burst: true, arms: ['bounce'], note: 'Взрывается, когда ломается'},
-  press:  {name: 'Пресс',    hp: 170, r: 28, mass: 5, jump: .7, shots: 2, arms: ['cluster', 'bounce'], note: 'Босс. Стреляет двумя ракетами сразу'},
-  king:   {name: 'Главный Пресс', hp: 200, r: 32, mass: 8, jump: .6, shots: 2, arms: ['cluster', 'homing', 'drill'], note: 'Последний босс. Две ракеты за залп'},
+  press:  {name: 'Пресс',    hp: 170, r: 28, mass: 5, jump: .7, shots: 2, arms: ['cluster', 'bounce'], sup: {id: 'fan', name: 'Штамповка', note: 'пять ракет веером'}, note: 'Босс. Стреляет двумя ракетами сразу'},
+  king:   {name: 'Главный Пресс', hp: 200, r: 32, mass: 8, jump: .6, shots: 2, arms: ['cluster', 'homing', 'drill'], sup: {id: 'fan', name: 'Штамповка', note: 'пять ракет веером'}, note: 'Последний босс. Две ракеты за залп'},
   barrel: {name: '',         hp: 1,   r: 13, burst: true, idle: true, note: 'Бочка. Взрывается от любого попадания'},
 };
 
